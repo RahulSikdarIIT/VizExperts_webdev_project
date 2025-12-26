@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  # Database Service
+  db:
+    image: mysql:8.0
+    container_name: uploader_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword  # Change this for production
+      MYSQL_DATABASE: file_uploader
+    ports:
+      - "3307:3306"
+    volumes:
+      # This mapping makes the DB run your script on startup!
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - db_data:/var/lib/mysql
+
+  # (We will add the server/backend service here later)
+
+volumes:
+  db_data:
